@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema de Signatura - Ajuntament de Palma</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;font-size:13px;color:#222;background:#fff}
+    .lang-bar{text-align:right;padding:5px 20px;font-size:11px;color:#555;border-bottom:1px solid #eee}
+    .lang-bar a{color:#7b2531;cursor:pointer;margin-left:10px;text-decoration:underline}
+    .topbar{display:flex;align-items:center;border-bottom:3px solid #7b2531;background:#fff;padding:0 20px;gap:16px;min-height:90px}
+    .logo-wrap{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .logo-wrap img{width:72px;height:72px;object-fit:contain}
+    .divider{width:1px;height:60px;background:#ddd;flex-shrink:0}
+    .title-nav{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .org-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0 4px}
+    .org-name{font-size:15px;font-weight:bold;letter-spacing:3px;color:#333}
+    .seu-label{font-size:12px;color:#555}
+    .nav-icons{display:flex;gap:0;padding-bottom:6px;justify-content:flex-end}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 12px;font-size:9.5px;color:#555;cursor:pointer;border:none;background:none;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
+    .nav-item svg{width:22px;height:22px;stroke:#c9a0a6;fill:none;stroke-width:1.4}
+    .nav-item:hover{color:#7b2531}.nav-item:hover svg{stroke:#7b2531}
+    .banner{background:#7b2531;color:#fff;padding:9px 20px;font-size:14px;font-weight:bold;text-align:center;letter-spacing:1.5px;text-transform:uppercase}
+    .breadcrumb{text-align:right;padding:5px 20px;font-size:11px;color:#7b2531;border-bottom:1px solid #f0f0f0}
+    .body-area{display:flex}
+    .main{flex:1;padding:18px 28px 24px}
+    .sidebar{width:210px;border-left:1px solid #ddd;display:flex;flex-direction:column;flex-shrink:0}
+    .sidebar-session{padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0}
+    .sidebar-session svg{width:20px;height:20px;stroke:#999;fill:none;stroke-width:1.3}
+    .sidebar-opcions-wrap{margin:12px 10px;border:1px solid #c8a0a8;border-radius:3px;overflow:hidden}
+    .sidebar-opcions-title{background:#d4a0a8;color:#5b1d26;padding:7px 12px;font-size:12px;font-weight:bold;letter-spacing:0.5px}
+    .sidebar-link{padding:9px 12px;font-size:12px;color:#555;cursor:pointer;border-bottom:1px solid #f0e8ea}
+    .sidebar-link:hover{background:#fdf5f6;color:#7b2531}
+    .field-row{display:flex;gap:0;margin-bottom:13px;align-items:flex-start}
+    .field-label{font-size:13px;color:#333;font-weight:bold;min-width:170px;max-width:170px;line-height:1.5;padding-top:1px}
+    .field-value{font-size:13px;color:#333;display:flex;align-items:center;gap:8px;flex:1}
+    .link{color:#7b2531;text-decoration:underline;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:4px;background:none;border:none;font-family:Arial,sans-serif;padding:0}
+    .link:hover{color:#a03040}
+    .section-sep{background:#e8c8cc;color:#5b1d26;padding:7px 14px;font-size:12px;font-weight:bold;letter-spacing:0.5px;text-transform:uppercase;margin:18px -28px 16px}
+    .seal-box{background:#e8eaf6;border-radius:3px;padding:14px 18px;display:flex;align-items:flex-start}
+    .seal-icon-wrap{margin-right:14px;flex-shrink:0}
+    .seal-icon-wrap svg{width:28px;height:28px;fill:#555}
+    .seal-body{flex:1;font-size:12px;line-height:1.8;color:#333}
+    .seal-date-col{font-size:12px;min-width:140px;text-align:right;color:#333}
+    .seal-date-col strong{display:block;margin-bottom:2px;color:#222}
+    .pdf-icon-svg{width:18px;height:18px;flex-shrink:0}
+    .not-found{padding:60px;text-align:center;color:#7b2531}
+    .not-found h2{margin-bottom:12px;font-size:18px}
+  </style>
+</head>
+<body>
+<div class="lang-bar">
+  <a>Castellano</a> <a style="font-weight:bold;text-decoration:none">Català</a>
+</div>
+<div class="topbar">
+  <div class="logo-wrap">
+    <img src="data:image/jpeg;base64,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EQEREBERAREQEREBERAREQQGa8tsxxlxZsrR3XdfZd4fT4g5pRVc+W57gFr2mz2nZw6HwPI+8LalAZqy2zHWXFmytHdd19l3s/T6h+qOtjzRBeKWSI/rcDgHsPQ6bfVQjRVULixtfDwtGpnAErB5O1I8b2KptFVz5bn0u17DZzTs4dD1HQ+8LSKeogzPCJGRxPkYDZsoB4HW9V3gbboPmbSX4dJ3uMlsfeH613s1HmuPJ9Cct00ktU4M47OIO7QBoD7RvsrBJUtpIA+o4WBrWlw0s0ixsB1DhpbwWXZlzBJmCQBoIjB/w2DUknQE23cfle3mDMuYJMwSAAERg2YwbknS5tu4/K/xuWTcqDDAJZwDMRoNxH/3ePJfcm5UGGASzgGY7DcRj/q6nlsPG2oCIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIIDNWW2Y6y4s2Vo7ruvsu9n6LNKOrny5OSLse3RzTsR0PUePvC2pRWNZegxm3atPENA5ps4DpfmPNBmOPY/NmBzQ4WAPdjbcgk6X8Xcldsm5UGGASzgGY7DcRj/q6n3echguVKbCHcbGlzxs55uR5AAAedrqdQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREH/9k=" alt="Escut Palma">
+  </div>
+  <div class="divider"></div>
+  <div class="title-nav">
+    <div class="org-row">
+      <div class="org-name">A J U N T A M E N T &nbsp;&nbsp; D E &nbsp;&nbsp; P A L M A</div>
+      <div class="seu-label">SEU ELECTRÒNICA</div>
+    </div>
+    <div class="nav-icons">
+      <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="17" r="0.5" fill="#c9a0a6" stroke="#c9a0a6"/></svg>INFORMACIÓ GENERAL</div>
+      <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>CATÀLEG DE TRÀMITS</div>
+      <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>CONSULTA DELS VOSTRES TRÀMITS</div>
+      <div class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>TAULER D'ANUNCIS</div>
+      <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>INCIDÈNCIES</div>
+      <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>ALTRES SEUS ELECTRÒNIQUES</div>
+    </div>
+  </div>
+</div>
+<div class="banner">Sistema de signatura</div>
+<div class="breadcrumb">🏠 Sede Electrònica &gt;</div>
+<div id="mainContent"></div>
+<script src="datos.js"></script>
+<script>
+function pdfSvg(){
+  return '<svg class="pdf-icon-svg" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" fill="#e74c3c"/><polyline points="14 2 14 8 20 8" fill="#c0392b"/><text x="5" y="19" font-size="6" fill="#fff" font-family="Arial" font-weight="bold">PDF</text></svg>';
+}
+function render(d){
+  document.title='Certificado Residencia - '+d.nif+' - Ajuntament de Palma';
+  var pdf='Certificado_Residencia_NIF-'+d.nif+'.pdf';
+  document.getElementById('mainContent').innerHTML=
+    '<div class="body-area">'+
+      '<div class="main">'+
+        '<div class="field-row"><div class="field-label">Codi Segur de<br>Verificació (CSV)</div><div class="field-value">'+d.csv+'</div></div>'+
+        '<div class="field-row"><div class="field-label">Identificador del<br>document</div><div class="field-value">'+d.idDoc+'</div></div>'+
+        '<div class="field-row"><div class="field-label">Títol</div><div class="field-value">Certificado_Residencia_NIF-'+d.nif+'</div></div>'+
+        '<div class="field-row"><div class="field-label">Document autèntic</div><div class="field-value">'+pdfSvg()+'<button class="link" onclick="openPdf(\''+pdf+'\')">Obrir</button></div></div>'+
+        '<div class="field-row"><div class="field-label">Document d\'origen</div><div class="field-value">'+pdfSvg()+'<button class="link" onclick="openPdf(\''+pdf+'\')">Obrir</button></div></div>'+
+        '<div class="field-row"><div class="field-label">Tipus</div><div class="field-value">Certificado</div></div>'+
+        '<div class="field-row"><div class="field-label">Elaboració</div><div class="field-value">Original</div></div>'+
+        '<div class="field-row"><div class="field-label">Origen</div><div class="field-value">Ciutadà</div></div>'+
+        '<div class="section-sep">Llista de signatures i/o segells</div>'+
+        '<div class="seal-box">'+
+          '<div class="seal-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.25C17.25 21.15 21 16.25 21 11V5l-9-4z"/></svg></div>'+
+          '<div class="seal-body"><strong>SEGELL</strong><br>AJUNTAMENT DE PALMA<br>Registro de Salida n.º '+d.registro+'<br>Copia auténtica</div>'+
+          '<div class="seal-date-col"><strong>Data i hora</strong>'+d.fecha+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="sidebar">'+
+        '<div class="sidebar-session"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Sessió no iniciada</div>'+
+        '<div class="sidebar-opcions-wrap"><div class="sidebar-opcions-title">OPCIONS</div><div class="sidebar-link">Iniciar sessió</div></div>'+
+      '</div>'+
+    '</div>';
+}
+function renderNotFound(nif){
+  document.getElementById('mainContent').innerHTML='<div class="not-found"><h2>Certificat no trobat</h2><p>No s\'ha trobat cap certificat per al NIF: <strong>'+(nif||'(no especificat)')+'</strong></p></div>';
+}
+function openPdf(nom){ window.open('pdfs/'+nom,'_blank'); }
+var params=new URLSearchParams(window.location.search);
+var nif=params.get('nif')||params.get('csv');
+if(nif&&CERTIFICADOS[nif]){render(CERTIFICADOS[nif]);}
+else if(nif){var b=Object.values(CERTIFICADOS).find(function(c){return c.csv===nif;});if(b)render(b);else renderNotFound(nif);}
+else{renderNotFound(null);}
+</script>
+</body>
+</html>
